@@ -170,5 +170,18 @@
     "icon": "icons/blocade.svg",
     "added": "2026-11-27T13:14",
     "url": "https://leewonyoungethan.github.io/blocade/"
+  },
+  {
+    "id": "josun-dynasty",
+    "title": "🪙 조선상인: 보부상에서 거상까지",
+    "genres": [
+      "방치형",
+      "시뮬레이션"
+    ],
+    "author": "leewonyoungethan",
+    "description": "몰락한 양반가 자제가 장돌뱅이로 시작해 팔도를 주름잡는 거상이 되는 스토리 방치형 클리커 — 선택에 따라 엔딩이 갈려요 (자동 저장)",
+    "icon": "icons/josun-dynasty.svg",
+    "added": "2026-11-30T04:10",
+    "url": "https://leewonyoungethan.github.io/josun_dynasty/"
   }
 ]
