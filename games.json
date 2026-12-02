@@ -209,5 +209,18 @@
     "icon": "icons/redsky.svg",
     "added": "2026-12-02T12:00",
     "url": "https://leewonyoungethan.github.io/Redsky/"
+  },
+  {
+    "id": "date",
+    "title": "💌 두근두근 우리 반",
+    "genres": [
+      "시뮬레이션",
+      "캐주얼"
+    ],
+    "author": "leewonyoungethan",
+    "description": "AI 친구와 메신저로 대화하며 우정 점수를 100점까지 올려 단짝이 되는 대화 게임 — 삐지게 만들기 모드·캐릭터 만들기도 있어요",
+    "icon": "icons/date.svg",
+    "added": "2026-12-02T12:43",
+    "url": "https://leewonyoungethan.github.io/date/"
   }
 ]
