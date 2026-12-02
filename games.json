@@ -196,5 +196,18 @@
     "icon": "icons/language.svg",
     "added": "2026-11-30T04:22",
     "url": "https://leewonyoungethan.github.io/language/"
+  },
+  {
+    "id": "redsky",
+    "title": "☁️ 구름 질주",
+    "genres": [
+      "액션",
+      "3D"
+    ],
+    "author": "leewonyoungethan",
+    "description": "구름 위 공중섬을 최대한 빨리 건너는 3D 파쿠르 — 벽 달리기·더블 점프·미끄러지기로 3가지 모드 30스테이지를 돌파해요",
+    "icon": "icons/redsky.svg",
+    "added": "2026-12-02T12:00",
+    "url": "https://leewonyoungethan.github.io/Redsky/"
   }
 ]

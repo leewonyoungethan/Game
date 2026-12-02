@@ -77,4 +77,5 @@ python3 -m http.server 8000
 | [🧱 Blockade](https://leewonyoungethan.github.io/blocade/) | leewonyoungethan | 말을 움직이거나 벽을 세워 상대의 길을 막는 9×9 2인 보드 게임 — 먼저 반대편 끝줄에 닿으면 승리 (CPU 3단계 · 2인 대전) |
 | [🪙 조선상인: 보부상에서 거상까지](https://leewonyoungethan.github.io/josun_dynasty/) | leewonyoungethan | 몰락한 양반가 자제가 장돌뱅이로 시작해 팔도를 주름잡는 거상이 되는 스토리 방치형 클리커 — 선택에 따라 엔딩이 갈려요 (자동 저장) |
 | [📚 말모이 언어학교](https://leewonyoungethan.github.io/language/) | leewonyoungethan | 하루 5분씩 145개 나라 말을 배우는 언어 학습 앱 — 8가지 문제로 단어를 익히고, 맞히면 몬스터를 공격해요 (진행 자동 저장) |
+| [☁️ 구름 질주](https://leewonyoungethan.github.io/Redsky/) | leewonyoungethan | 구름 위 공중섬을 최대한 빨리 건너는 3D 파쿠르 — 벽 달리기·더블 점프·미끄러지기로 3가지 모드 30스테이지를 돌파해요 |
 | [🎰 NOT-GAMBLING](https://raw.githack.com/leewonyoungethan/not-gambling/main/index.html) | leewonyoungethan | 플레이머니로만 즐기는 카지노 시뮬레이터 — 룰렛·블랙잭·바카라·홀덤 등 9가지 게임으로 규칙과 하우스 에지를 체험해요 (실제 돈 거래 없음) |
