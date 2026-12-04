@@ -236,5 +236,18 @@
     "icon": "icons/ball.svg",
     "added": "2026-12-04T01:08",
     "url": "https://leewonyoungethan.github.io/Ball/"
+  },
+  {
+    "id": "gun",
+    "title": "🧟 총 게임: 좀비 아레나",
+    "genres": [
+      "슈팅",
+      "액션"
+    ],
+    "author": "leewonyoungethan",
+    "description": "위에서 내려다보며 몰려오는 좀비를 막아 내는 생존 슈팅 — 총 20종·근접·투척 장비, 키보드·게임패드·휴대폰 지원",
+    "icon": "icons/gun.svg",
+    "added": "2026-12-04T01:09",
+    "url": "https://leewonyoungethan.github.io/Gun/"
   }
 ]
