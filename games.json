@@ -222,5 +222,19 @@
     "icon": "icons/date.svg",
     "added": "2026-12-02T12:43",
     "url": "https://claude.ai/artifact/M61M54a8pTZ2vk5EFXVpnV"
+  },
+  {
+    "id": "ball",
+    "title": "🍓 왁뿌볼 ASMR",
+    "genres": [
+      "힐링",
+      "캐주얼",
+      "3D"
+    ],
+    "author": "leewonyoungethan",
+    "description": "3D 왁스 볼을 톡 누르고 꾹 누르고 문질러 바삭바삭 부수는 ASMR 게임 — 음식·파스텔 14가지 볼, 겹겹이 벗겨지는 왁스",
+    "icon": "icons/ball.svg",
+    "added": "2026-12-04T01:08",
+    "url": "https://leewonyoungethan.github.io/Ball/"
   }
 ]

@@ -79,4 +79,5 @@ python3 -m http.server 8000
 | [📚 말모이 언어학교](https://leewonyoungethan.github.io/language/) | leewonyoungethan | 하루 5분씩 145개 나라 말을 배우는 언어 학습 앱 — 8가지 문제로 단어를 익히고, 맞히면 몬스터를 공격해요 (진행 자동 저장) |
 | [☁️ 구름 질주](https://leewonyoungethan.github.io/Redsky/) | leewonyoungethan | 구름 위 공중섬을 최대한 빨리 건너는 3D 파쿠르 — 벽 달리기·더블 점프·미끄러지기로 3가지 모드 30스테이지를 돌파해요 |
 | [💌 두근두근 우리 반](https://claude.ai/artifact/M61M54a8pTZ2vk5EFXVpnV) | leewonyoungethan | AI 친구와 메신저로 대화하며 우정 점수를 100점까지 올려 단짝이 되는 대화 게임 — 삐지게 만들기 모드·캐릭터 만들기도 있어요 |
+| [🍓 왁뿌볼 ASMR](https://leewonyoungethan.github.io/Ball/) | leewonyoungethan | 3D 왁스 볼을 톡 누르고 꾹 누르고 문질러 바삭바삭 부수는 ASMR 게임 — 음식·파스텔 14가지 볼, 겹겹이 벗겨지는 왁스 |
 | [🎰 NOT-GAMBLING](https://raw.githack.com/leewonyoungethan/not-gambling/main/index.html) | leewonyoungethan | 플레이머니로만 즐기는 카지노 시뮬레이터 — 룰렛·블랙잭·바카라·홀덤 등 9가지 게임으로 규칙과 하우스 에지를 체험해요 (실제 돈 거래 없음) |

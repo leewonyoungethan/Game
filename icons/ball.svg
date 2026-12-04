@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="sq"><rect width="512" height="512" rx="114"/></clipPath>
+<filter id="sh" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".5"/></filter>
+<filter id="sh2" x="-40%" y="-40%" width="180%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".4"/></filter>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="glowS" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="b6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="b14" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b30" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .055 0"/></filter>
+<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".55" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".46" r=".74"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".45" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+<radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f0ff"/><stop offset="1" stop-color="#ffd8ec"/></linearGradient><linearGradient id="mat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ac8a8"/><stop offset="1" stop-color="#2a9a80"/></linearGradient><radialGradient id="waxA" cx="0.35" cy="0.3" r="0.5"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#ffd0e4"/><stop offset="0.7" stop-color="#ff8ab8"/><stop offset="1" stop-color="#e0508a"/></radialGradient><radialGradient id="inner" cx="0.4" cy="0.35" r="0.5"><stop offset="0" stop-color="#e8fff4"/><stop offset="0.6" stop-color="#8af0c8"/><stop offset="1" stop-color="#3ac898"/></radialGradient><radialGradient id="core" cx="0.4" cy="0.35" r="0.5"><stop offset="0" stop-color="#fff8d0"/><stop offset="1" stop-color="#ffd27a"/></radialGradient></defs>
+<g clip-path="url(#sq)">
+
+<rect width="512" height="512" fill="url(#bg)"/>
+<g fill="#fff" opacity=".6"><circle cx="60" cy="60" r="8"/><circle cx="450" cy="90" r="6"/><circle cx="90" cy="200" r="4"/><circle cx="440" cy="220" r="5"/><circle cx="250" cy="40" r="4"/></g>
+<!-- cutting mat in perspective -->
+<path d="M30 330 L482 330 L512 512 L0 512 Z" fill="url(#mat)"/>
+<g stroke="#fff" stroke-width="2" opacity=".35"><path d="M30 330 L0 512"/><path d="M86 330 L64 512"/><path d="M143 330 L128 512"/><path d="M200 330 L192 512"/><path d="M256 330 L256 512"/><path d="M312 330 L320 512"/><path d="M369 330 L384 512"/><path d="M426 330 L448 512"/><path d="M482 330 L512 512"/><path d="M30 330 H482"/><path d="M24 360 H488"/><path d="M18 390 H494"/><path d="M12 420 H500"/><path d="M6 450 H506"/><path d="M0 480 H512"/><path d="M-6 510 H518"/></g>
+<path d="M30 330 L482 330" stroke="#fff" stroke-width="4" opacity=".6"/>
+<!-- shard pile on the mat -->
+<g transform="translate(90 420) rotate(-20) scale(1.2)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g><g transform="translate(140 460) rotate(30) scale(1.0)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g><g transform="translate(380 430) rotate(15) scale(1.25)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g><g transform="translate(420 470) rotate(-40) scale(0.9)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g><g transform="translate(300 470) rotate(70) scale(1.0)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g><g transform="translate(60 470) rotate(10) scale(0.8)" filter="url(#sh2)"><path d="M0 0 L36 -8 L44 18 L14 30 L-6 20 Z" fill="#e8508a"/><path d="M0 -6 L36 -14 L44 12 L14 24 L-6 14 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 -2 L30 -8" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>
+<ellipse cx="256" cy="410" rx="150" ry="26" fill="#000" opacity=".22"/>
+<!-- ball -->
+<g transform="translate(256 260)">
+  <g filter="url(#sh)"><circle r="150" fill="url(#waxA)" stroke="#c83a72" stroke-width="6"/></g>
+  <!-- peeled-away region shows the mint inner layer -->
+  <path d="M30 -140 Q120 -120 146 -30 Q150 30 110 70 Q80 30 40 20 Q10 -40 30 -140 Z" fill="url(#inner)" stroke="#1a8a68" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M62 -60 Q96 -40 104 10 Q90 20 70 4 Q54 -30 62 -60 Z" fill="url(#core)" stroke="#c8901a" stroke-width="4"/>
+  <!-- thick cut edge of the outer wax -->
+  <path d="M30 -140 Q10 -40 40 20 Q80 30 110 70" stroke="#ffb0d0" stroke-width="10" fill="none" stroke-linejoin="round"/>
+  <!-- cracks -->
+  <g stroke="#a82a5a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-40 -96 L-26 -60 L-50 -34 L-22 -8 L-34 24"/><path d="M-26 -60 L-70 -70"/><path d="M-22 -8 L-80 0 L-100 30"/><path d="M-34 24 L-20 70 L-50 110"/>
+  </g>
+  <!-- shine -->
+  <ellipse cx="-70" cy="-80" rx="34" ry="18" fill="#fff" opacity=".75" transform="rotate(-35 -70 -80)"/>
+  <circle cx="-30" cy="-116" r="8" fill="#fff" opacity=".8"/>
+  <!-- a chunk breaking off -->
+  <g transform="translate(150 -110) rotate(30)" filter="url(#sh2)">
+    <path d="M0 0 L50 -14 L62 26 L20 44 L-10 28 Z" fill="#e8508a"/>
+    <path d="M0 -10 L50 -24 L62 16 L20 34 L-10 18 Z" fill="url(#waxA)" stroke="#c83a72" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</g>
+<!-- crunch marks -->
+<g stroke="#ffffff" stroke-width="7" stroke-linecap="round"><path d="M103 158 L73 140"/><path d="M151 106 L130 77"/><path d="M352 100 L372 70"/><path d="M403 149 L433 129"/><path d="M80 222 L45 216"/></g>
+<g stroke="#ff7ab0" stroke-width="5" stroke-linecap="round"><path d="M98 155 L81 145"/><path d="M148 101 L136 85"/><path d="M355 95 L366 78"/><path d="M408 146 L424 135"/><path d="M74 221 L55 218"/></g>
+<g transform="translate(410.0 150.0) scale(0.9)"><circle r="26" fill="url(#spark)" opacity=".75"/><path d="M0 -30 Q2.6 -2.6 30 0 Q2.6 2.6 0 30 Q-2.6 2.6 -30 0 Q-2.6 -2.6 0 -30 Z" fill="#fff"/></g><g transform="translate(110.0 140.0) scale(0.6)"><circle r="26" fill="url(#spark)" opacity=".75"/><path d="M0 -30 Q2.6 -2.6 30 0 Q2.6 2.6 0 30 Q-2.6 2.6 -30 0 Q-2.6 -2.6 0 -30 Z" fill="#fff0f8"/></g><g transform="translate(460.0 300.0) scale(0.5)"><circle r="26" fill="url(#spark)" opacity=".75"/><path d="M0 -30 Q2.6 -2.6 30 0 Q2.6 2.6 0 30 Q-2.6 2.6 -30 0 Q-2.6 -2.6 0 -30 Z" fill="#fff"/></g>
+
+<rect width="512" height="512" filter="url(#grain)"/>
+<rect width="512" height="512" fill="url(#vig)"/>
+<path d="M0 0 H512 V170 Q256 228 0 170 Z" fill="url(#gloss)"/>
+</g>
+<rect x="3" y="3" width="506" height="506" rx="111" fill="none" stroke="url(#rim)" stroke-width="6"/>
+</svg>
