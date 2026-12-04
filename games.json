@@ -249,5 +249,18 @@
     "icon": "icons/gun.svg",
     "added": "2026-12-04T01:09",
     "url": "https://leewonyoungethan.github.io/Gun/"
+  },
+  {
+    "id": "korea",
+    "title": "🏮 포장마차 Pojangmacha Night",
+    "genres": [
+      "시뮬레이션",
+      "캐주얼"
+    ],
+    "author": "leewonyoungethan",
+    "description": "서울 밤거리 포장마차를 사계절 동안 운영해요 — 어묵·떡볶이·호떡·김밥·붕어빵을 만들어 손님이 지치기 전에 내주는 요리 경영 게임 (한국어·영어)",
+    "icon": "icons/korea.svg",
+    "added": "2026-12-04T01:09",
+    "url": "https://leewonyoungethan.github.io/korea/"
   }
 ]

@@ -81,4 +81,5 @@ python3 -m http.server 8000
 | [💌 두근두근 우리 반](https://claude.ai/artifact/M61M54a8pTZ2vk5EFXVpnV) | leewonyoungethan | AI 친구와 메신저로 대화하며 우정 점수를 100점까지 올려 단짝이 되는 대화 게임 — 삐지게 만들기 모드·캐릭터 만들기도 있어요 |
 | [🍓 왁뿌볼 ASMR](https://leewonyoungethan.github.io/Ball/) | leewonyoungethan | 3D 왁스 볼을 톡 누르고 꾹 누르고 문질러 바삭바삭 부수는 ASMR 게임 — 음식·파스텔 14가지 볼, 겹겹이 벗겨지는 왁스 |
 | [🧟 총 게임: 좀비 아레나](https://leewonyoungethan.github.io/Gun/) | leewonyoungethan | 위에서 내려다보며 몰려오는 좀비를 막아 내는 생존 슈팅 — 총 20종·근접·투척 장비, 키보드·게임패드·휴대폰 지원 |
+| [🏮 포장마차 Pojangmacha Night](https://leewonyoungethan.github.io/korea/) | leewonyoungethan | 서울 밤거리 포장마차를 사계절 동안 운영해요 — 어묵·떡볶이·호떡·김밥·붕어빵을 만들어 손님이 지치기 전에 내주는 요리 경영 게임 (한국어·영어) |
 | [🎰 NOT-GAMBLING](https://raw.githack.com/leewonyoungethan/not-gambling/main/index.html) | leewonyoungethan | 플레이머니로만 즐기는 카지노 시뮬레이터 — 룰렛·블랙잭·바카라·홀덤 등 9가지 게임으로 규칙과 하우스 에지를 체험해요 (실제 돈 거래 없음) |
