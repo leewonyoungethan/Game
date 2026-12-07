@@ -262,5 +262,18 @@
     "icon": "icons/korea.svg",
     "added": "2026-12-04T01:09",
     "url": "https://leewonyoungethan.github.io/korea/"
+  },
+  {
+    "id": "sandbag",
+    "title": "🥊 샌드백 팡팡",
+    "genres": [
+      "캐주얼",
+      "액션"
+    ],
+    "author": "leewonyoungethan",
+    "description": "삼베 인형을 49가지 무기로 마음껏 두드리는 스트레스 해소 게임 — 모자·얼굴·방 꾸미기와 도전 미션까지",
+    "icon": "icons/sandbag.svg",
+    "added": "2026-12-07T22:02",
+    "url": "https://leewonyoungethan.github.io/sandbag/"
   }
 ]
