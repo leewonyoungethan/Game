@@ -276,5 +276,19 @@
     "icon": "icons/sandbag.svg",
     "added": "2026-12-07T22:02",
     "url": "https://leewonyoungethan.github.io/sandbag/"
+  },
+  {
+    "id": "card",
+    "title": "🃏 카드깡 시뮬레이터",
+    "genres": [
+      "시뮬레이션",
+      "수집",
+      "3D"
+    ],
+    "author": "leewonyoungethan",
+    "description": "알바로 돈 벌어 카드팩을 사고 3D 테이블에서 직접 찢어 뜯는 TCG 팩 개봉 게임 — 오리지널 몬스터 110종 도감 모으기",
+    "icon": "icons/card.svg",
+    "added": "2026-12-08T05:26",
+    "url": "https://leewonyoungethan.github.io/Card/"
   }
 ]

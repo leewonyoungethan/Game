@@ -83,4 +83,5 @@ python3 -m http.server 8000
 | [🎯 총 게임: 스카이 아레나](https://leewonyoungethan.github.io/Gun/) | leewonyoungethan | 하늘에 떠 있는 섬 위에서 싸우는 1인칭 3D 슈팅 — 1대1부터 5대5 팀전·저거너트 모드, 맵 24개, 무기와 스킨이 가득 |
 | [🏮 포장마차 Pojangmacha Night](https://leewonyoungethan.github.io/korea/) | leewonyoungethan | 서울 밤거리 포장마차를 사계절 동안 운영해요 — 어묵·떡볶이·호떡·김밥·붕어빵을 만들어 손님이 지치기 전에 내주는 요리 경영 게임 (한국어·영어) |
 | [🥊 샌드백 팡팡](https://leewonyoungethan.github.io/sandbag/) | leewonyoungethan | 삼베 인형을 49가지 무기로 마음껏 두드리는 스트레스 해소 게임 — 모자·얼굴·방 꾸미기와 도전 미션까지 |
+| [🃏 카드깡 시뮬레이터](https://leewonyoungethan.github.io/Card/) | leewonyoungethan | 알바로 돈 벌어 카드팩을 사고 3D 테이블에서 직접 찢어 뜯는 TCG 팩 개봉 게임 — 오리지널 몬스터 110종 도감 모으기 |
 | [🎰 NOT-GAMBLING](https://raw.githack.com/leewonyoungethan/not-gambling/main/index.html) | leewonyoungethan | 플레이머니로만 즐기는 카지노 시뮬레이터 — 룰렛·블랙잭·바카라·홀덤 등 9가지 게임으로 규칙과 하우스 에지를 체험해요 (실제 돈 거래 없음) |
