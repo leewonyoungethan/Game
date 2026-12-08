@@ -239,13 +239,14 @@
   },
   {
     "id": "gun",
-    "title": "🧟 총 게임: 좀비 아레나",
+    "title": "🎯 총 게임: 스카이 아레나",
     "genres": [
       "슈팅",
-      "액션"
+      "액션",
+      "3D"
     ],
     "author": "leewonyoungethan",
-    "description": "위에서 내려다보며 몰려오는 좀비를 막아 내는 생존 슈팅 — 총 20종·근접·투척 장비, 키보드·게임패드·휴대폰 지원",
+    "description": "하늘에 떠 있는 섬 위에서 싸우는 1인칭 3D 슈팅 — 1대1부터 5대5 팀전·저거너트 모드, 맵 24개, 무기와 스킨이 가득",
     "icon": "icons/gun.svg",
     "added": "2026-12-04T01:09",
     "url": "https://leewonyoungethan.github.io/Gun/"
