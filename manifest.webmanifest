@@ -1,0 +1,20 @@
+{
+  "name": "앱개발부 게임",
+  "short_name": "앱개발부",
+  "description": "앱개발부가 직접 만든 게임 모음. 설치 없이 바로 플레이하세요.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#08090f",
+  "theme_color": "#08090f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "app/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

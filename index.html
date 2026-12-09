@@ -6,7 +6,13 @@
   <title>앱개발부 · 게임 라이브러리</title>
   <meta name="description" content="앱개발부가 직접 만든 게임을 모아 둔 곳. 설치 없이 브라우저에서 바로 플레이하세요.">
   <meta name="theme-color" content="#08090f">
-  <link rel="icon" href="icons/default.svg" type="image/svg+xml">
+  <link rel="icon" href="app/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="앱개발부">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <style>
     :root {
@@ -60,6 +66,17 @@
     .pill { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px;
       background: var(--surface); border: 1px solid var(--line); font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
     a.pill:hover { color: var(--text); border-color: var(--line-hi); }
+    .pill[hidden] { display: none; }
+    button.pill { font-family: inherit; cursor: pointer; }
+    .pill.install { color: #fff; border-color: transparent; background: var(--grad); font-weight: 800; box-shadow: 0 6px 18px rgba(255,79,163,.35); }
+    .sheet { position: fixed; inset: 0; z-index: 50; display: grid; place-items: end center; padding: 16px; background: rgba(4,5,12,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    .sheet[hidden] { display: none; }
+    .sheet .box { width: min(420px, 100%); background: #14151f; border: 1px solid var(--line-hi); border-radius: 22px; padding: 20px 18px calc(env(safe-area-inset-bottom, 0px) + 18px); box-shadow: 0 -10px 40px rgba(0,0,0,.5); }
+    .sheet h3 { margin: 0 0 6px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .sheet h3 img { width: 40px; height: 40px; border-radius: 10px; }
+    .sheet ol { margin: 10px 0 16px; padding-left: 20px; color: var(--muted); line-height: 1.9; font-size: 15px; }
+    .sheet ol b { color: var(--text); }
+    .sheet .close { width: 100%; height: 46px; border-radius: 14px; border: 0; background: var(--grad); color: #fff; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
     .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
 
     /* ---------- hero ---------- */
@@ -206,7 +223,8 @@
         앱개발부 <small>GAMES</small>
       </a>
       <div class="right">
-        <span class="pill"><span class="dot"></span><span id="liveCount">불러오는 중</span></span>
+        <button class="pill install" id="installBtn" type="button" hidden>📲 앱 설치</button>
+        <span class="pill hide-sm"><span class="dot"></span><span id="liveCount">불러오는 중</span></span>
         <a class="pill hide-sm" href="https://github.com/leewonyoungethan/Game" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -258,6 +276,14 @@
     <div class="head"><h2 id="listTitle">모든 게임</h2><p class="count" id="count"></p></div>
     <div class="grid" id="list"></div>
   </main>
+
+  <div class="sheet" id="installSheet" hidden role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="box">
+      <h3 id="installTitle"><img src="app/icon-192.png" alt="">앱으로 설치하기</h3>
+      <ol id="installSteps"></ol>
+      <button class="close" id="installClose" type="button">알겠어요</button>
+    </div>
+  </div>
 
   <footer>
     <div class="wrap">
@@ -491,6 +517,23 @@
     // 게임에서 '뒤로 가기'로 돌아오면 브라우저가 예전 화면을 그대로 보여 주므로 숫자를 다시 불러온다
     addEventListener('pageshow', e => { if (e.persisted && games.length) { settle(); loadPlays().catch(() => {}); } });
     document.addEventListener('visibilitychange', () => { if (!document.hidden && games.length) { settle(); if (playsLoaded) loadPlays().catch(() => {}); } });
+    // ---------- 앱으로 설치 (PWA) ----------
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let installEvt = null;
+    const installBtn = $('installBtn');
+    if (!standalone) installBtn.hidden = false;           // 이미 앱으로 열었으면 버튼을 숨김
+    addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; installBtn.hidden = false; });
+    addEventListener('appinstalled', () => { installBtn.hidden = true; installEvt = null; });
+    function showSteps(html) { $('installSteps').innerHTML = html; $('installSheet').hidden = false; $('installClose').focus(); }
+    installBtn.addEventListener('click', async () => {
+      if (installEvt) { installEvt.prompt(); const r = await installEvt.userChoice.catch(() => null); if (r && r.outcome === 'accepted') installBtn.hidden = true; installEvt = null; return; }
+      if (isIOS) showSteps('<li>사파리 아래쪽(아이패드는 위쪽)의 <b>공유 버튼 ⬆️</b>을 눌러요</li><li>목록을 내려서 <b>홈 화면에 추가</b>를 눌러요</li><li>오른쪽 위 <b>추가</b>를 누르면 홈 화면에 앱이 생겨요</li>');
+      else showSteps('<li>브라우저 오른쪽 위의 <b>메뉴(⋮)</b>를 눌러요</li><li><b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 눌러요</li><li>홈 화면에 생긴 <b>앱개발부</b> 아이콘으로 열어요</li>');
+    });
+    $('installClose').addEventListener('click', () => { $('installSheet').hidden = true; });
+    $('installSheet').addEventListener('click', e => { if (e.target.id === 'installSheet') $('installSheet').hidden = true; });
   </script>
 </body>
 </html>
