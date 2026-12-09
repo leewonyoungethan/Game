@@ -228,7 +228,7 @@
         <div class="stats">
           <div><b id="stGames">–</b><span>공개된 게임</span></div>
           <div><b id="stGenres">–</b><span>장르</span></div>
-          <div><b id="stPlays">–</b><span>누적 플레이</span></div>
+          <div><b id="stPlays">–</b><span>누적 플레이 시간</span></div>
         </div>
       </div>
       <div class="showcase" id="showcase" aria-label="추천 게임"><div class="halo"></div></div>
@@ -321,7 +321,7 @@
       const d = document.createElement('p'); d.className = 'desc'; highlight(d, g.description || '', q);
       const meta = document.createElement('div'); meta.className = 'meta';
       for (const x of g.genres || []) { const s = document.createElement('span'); highlight(s, x, q); meta.append(s); }
-      if (plays.has(g.id)) { const s = document.createElement('span'); s.className = 'plays'; s.textContent = `▶ ${fmt(plays.get(g.id))}회`; meta.append(s); }
+      if (plays.has(g.id)) { const s = document.createElement('span'); s.className = 'plays'; s.textContent = `⏱ ${fmtMin(plays.get(g.id))}`; meta.append(s); }
       body.append(d, meta);
       const play = document.createElement('span'); play.className = 'play'; play.innerHTML = PLAY_SVG;
       a.append(img, body, play);
@@ -337,20 +337,49 @@
       else a.sort((x, y) => (plays.get(y.id) || 0) - (plays.get(x.id) || 0) || idx.get(x.id) - idx.get(y.id));
       return a;
     }
+    // 플레이 시간(분): 게임을 누른 순간부터 게임 센터로 돌아온 순간까지를 그 게임의 플레이 시간으로 친다.
+    // 게임들은 다른 사이트라 안을 들여다볼 수 없어서, 돌아온 시각으로 재는 방식이다.
+    const KEY = id => encodeURIComponent(id) + '-min';
+    const MAX_MIN = 120;                       // 2시간 넘게 안 돌아오면 창을 닫은 것으로 보고 세지 않음
+    const fmtMin = m => { m = Math.round(m || 0); if (m < 60) return `${m}분`; const h = Math.floor(m / 60), r = m % 60; return r ? `${fmt(h)}시간 ${r}분` : `${fmt(h)}시간`; };
     function countPlay(id) {
-      // 실수로 두 번 누른 것만 걸러 낸다 (같은 게임 3초 안에 다시 누르면 안 셈)
-      try { const t = Number(localStorage.getItem('hitT:' + id)) || 0; if (Date.now() - t < 3000) return; localStorage.setItem('hitT:' + id, String(Date.now())); } catch (e) {}
-      try { fetch(`${COUNTER}/hit/${NS}/${encodeURIComponent(id)}`, { keepalive: true }).catch(() => {}); } catch (e) {}
-      // 화면 숫자도 바로 올려 둔다
-      if (playsLoaded) { plays.set(id, (plays.get(id) || 0) + 1); renderHero(); }
+      settle();                                 // 혹시 안 끝난 기록이 있으면 먼저 정리
+      try { localStorage.setItem('playing', JSON.stringify({ id, t: Date.now() })); } catch (e) {}
+    }
+    // 아직 카운터에 못 보낸 분은 브라우저에 저장해 두고, 하나 보낼 때마다 줄인다 (중간에 페이지를 떠나도 다음에 이어서 보냄)
+    const readQ = () => { try { return JSON.parse(localStorage.getItem('pendingMin') || '{}'); } catch (e) { return {}; } };
+    const writeQ = q => { try { localStorage.setItem('pendingMin', JSON.stringify(q)); } catch (e) {} };
+    function settle() {
+      let p = null;
+      try { p = JSON.parse(localStorage.getItem('playing') || 'null'); localStorage.removeItem('playing'); } catch (e) {}
+      if (!p || !p.id || !games.some(g => g.id === p.id)) return pump();
+      const min = Math.round((Date.now() - p.t) / 60000);
+      if (min < 1 || min > MAX_MIN) return pump();
+      const q = readQ(); q[p.id] = (q[p.id] || 0) + min; writeQ(q);
+      if (playsLoaded) { plays.set(p.id, (plays.get(p.id) || 0) + min); renderHero(); render(); }
+      pump();
+    }
+    let pumping = false;
+    async function pump() {
+      if (pumping) return; pumping = true;
+      try {
+        for (;;) {
+          const q = readQ(), id = Object.keys(q).find(k => q[k] > 0);
+          if (!id) break;
+          const r = await fetch(`${COUNTER}/hit/${NS}/${KEY(id)}`, { keepalive: true }).catch(() => null);
+          if (!r || !r.ok) break;                 // 실패하면 다음에 다시
+          const q2 = readQ(); q2[id] = Math.max(0, (q2[id] || 0) - 1); if (!q2[id]) delete q2[id]; writeQ(q2);
+          await new Promise(res => setTimeout(res, 120));
+        }
+      } finally { pumping = false; }
     }
     async function loadPlays() {
       const get = async id => {
         const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 5000);
         try {
-          const r = await fetch(`${COUNTER}/get/${NS}/${encodeURIComponent(id)}`, { signal: ctl.signal, cache: 'no-store' });
+          const r = await fetch(`${COUNTER}/get/${NS}/${KEY(id)}`, { signal: ctl.signal, cache: 'no-store' });
           // a counter nobody has clicked yet does not exist: create it now so the first click can count
-          if (r.status === 404) fetch(`${COUNTER}/create/${NS}/${encodeURIComponent(id)}`).catch(() => {});
+          if (r.status === 404) fetch(`${COUNTER}/create/${NS}/${KEY(id)}`).catch(() => {});
           if (r.status === 400 || r.status === 404) return 0;         // 아직 아무도 안 누른 게임
           if (!r.ok) throw new Error(r.status);
           const j = await r.json(); return Number(j.value) || 0;
@@ -359,6 +388,7 @@
       const res = await Promise.allSettled(games.map(g => get(g.id)));
       if (res.every(r => r.status === 'rejected')) return;
       res.forEach((r, i) => { if (r.status === 'fulfilled') plays.set(games[i].id, r.value); });
+      const q = readQ(); for (const id in q) if (plays.has(id)) plays.set(id, plays.get(id) + q[id]);
       playsLoaded = true;
       renderHero(); render();
     }
@@ -367,7 +397,7 @@
       const genres = new Set(games.flatMap(g => g.genres || []));
       $('stGames').textContent = games.length;
       $('stGenres').textContent = genres.size;
-      $('stPlays').textContent = playsLoaded ? fmt([...plays.values()].reduce((a, b) => a + b, 0)) : '–';
+      $('stPlays').textContent = playsLoaded ? fmtMin([...plays.values()].reduce((a, b) => a + b, 0)) : '–';
       $('liveCount').textContent = `${games.length}개 게임 플레이 가능`;
       const top = playsLoaded ? ranked()[0] : null;
       const newest = [...games].sort((x, y) => (y.added || '').localeCompare(x.added || ''))[0];
@@ -453,12 +483,12 @@
         if (want && games.some(g => (g.genres || []).includes(want))) genre = want;
         if (SORTS.includes(p.get('sort'))) sort = p.get('sort');
         renderHero(); renderChips(); render();
-        loadPlays().catch(() => {}).finally(() => { if (!playsLoaded) { playsFailed = true; $('stPlays').parentElement.style.display = 'none'; render(); } });
+        loadPlays().catch(() => {}).finally(() => { settle(); if (!playsLoaded) { playsFailed = true; $('stPlays').parentElement.style.display = 'none'; render(); } });
       })
       .catch(() => { list.innerHTML = '<div class="empty"><b>게임 목록을 불러오지 못했어요</b>로컬에서는 서버로 열어 주세요 (python3 -m http.server).</div>'; });
     // 게임에서 '뒤로 가기'로 돌아오면 브라우저가 예전 화면을 그대로 보여 주므로 숫자를 다시 불러온다
-    addEventListener('pageshow', e => { if (e.persisted && games.length) loadPlays().catch(() => {}); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden && games.length && playsLoaded) loadPlays().catch(() => {}); });
+    addEventListener('pageshow', e => { if (e.persisted && games.length) { settle(); loadPlays().catch(() => {}); } });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && games.length) { settle(); if (playsLoaded) loadPlays().catch(() => {}); } });
   </script>
 </body>
 </html>
