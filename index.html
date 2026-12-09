@@ -338,9 +338,11 @@
       return a;
     }
     function countPlay(id) {
-      // 같은 브라우저 창에서는 게임마다 한 번만 센다 (연타 방지)
-      try { if (sessionStorage.getItem('hit:' + id)) return; sessionStorage.setItem('hit:' + id, '1'); } catch (e) {}
+      // 실수로 두 번 누른 것만 걸러 낸다 (같은 게임 3초 안에 다시 누르면 안 셈)
+      try { const t = Number(localStorage.getItem('hitT:' + id)) || 0; if (Date.now() - t < 3000) return; localStorage.setItem('hitT:' + id, String(Date.now())); } catch (e) {}
       try { fetch(`${COUNTER}/hit/${NS}/${encodeURIComponent(id)}`, { keepalive: true }).catch(() => {}); } catch (e) {}
+      // 화면 숫자도 바로 올려 둔다
+      if (playsLoaded) { plays.set(id, (plays.get(id) || 0) + 1); renderHero(); }
     }
     async function loadPlays() {
       const get = async id => {
@@ -454,6 +456,9 @@
         loadPlays().catch(() => {}).finally(() => { if (!playsLoaded) { playsFailed = true; $('stPlays').parentElement.style.display = 'none'; render(); } });
       })
       .catch(() => { list.innerHTML = '<div class="empty"><b>게임 목록을 불러오지 못했어요</b>로컬에서는 서버로 열어 주세요 (python3 -m http.server).</div>'; });
+    // 게임에서 '뒤로 가기'로 돌아오면 브라우저가 예전 화면을 그대로 보여 주므로 숫자를 다시 불러온다
+    addEventListener('pageshow', e => { if (e.persisted && games.length) loadPlays().catch(() => {}); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && games.length && playsLoaded) loadPlays().catch(() => {}); });
   </script>
 </body>
 </html>
