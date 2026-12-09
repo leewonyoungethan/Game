@@ -353,8 +353,10 @@
       let p = null;
       try { p = JSON.parse(localStorage.getItem('playing') || 'null'); localStorage.removeItem('playing'); } catch (e) {}
       if (!p || !p.id || !games.some(g => g.id === p.id)) return pump();
-      const min = Math.round((Date.now() - p.t) / 60000);
-      if (min < 1 || min > MAX_MIN) return pump();
+      const sec = (Date.now() - p.t) / 1000;
+      if (sec < 10) return pump();                // 10초도 안 되면 잘못 누른 것으로 봄
+      const min = Math.ceil(sec / 60);            // 10초 넘게 했으면 최소 1분으로 올림
+      if (min > MAX_MIN) return pump();
       const q = readQ(); q[p.id] = (q[p.id] || 0) + min; writeQ(q);
       if (playsLoaded) { plays.set(p.id, (plays.get(p.id) || 0) + min); renderHero(); render(); }
       pump();
