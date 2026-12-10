@@ -22,6 +22,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: 게임 저장소들을 games/ 로 가져오기
+        run: python3 tools/fetch_games.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true

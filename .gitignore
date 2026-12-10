@@ -7,3 +7,24 @@ build/
 .env
 __pycache__/
 tools/fonts/
+
+# 배포 때 tools/fetch_games.py 가 가져오는 게임 저장소 (이 저장소에는 넣지 않음)
+games/ball/
+games/blocade/
+games/card/
+games/combining/
+games/defence-game/
+games/getaway/
+games/gun/
+games/josun-dynasty/
+games/korea/
+games/language/
+games/not-gambling/
+games/piano-tiles/
+games/rail-dash/
+games/redsky/
+games/road/
+games/rock/
+games/rsp/
+games/sandbag/
+games/starknight/

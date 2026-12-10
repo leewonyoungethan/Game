@@ -1,6 +1,6 @@
 // 앱개발부 게임 — 앱으로 설치했을 때 빠르게 열리고, 인터넷이 없어도 게임 목록은 보이게 하는 서비스 워커.
 // 게임 자체(다른 사이트)와 플레이 시간 카운터는 건드리지 않는다.
-const CACHE = 'appdev-games-v1';
+const CACHE = 'appdev-games-v2';
 const SHELL = ['./', 'index.html', 'games.json', 'manifest.webmanifest', 'app/icon.svg', 'app/icon-192.png', 'app/icon-512.png', 'icons/default.svg'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,12 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate' || url.pathname.endsWith('/games.json') || url.pathname.endsWith('/index.html')) {
     e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res; })
       .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
+    return;
+  }
+  // 게임 파일(한 번 해 본 게임)은 최신을 먼저 받고, 인터넷이 없으면 저장해 둔 것으로 — 오프라인에서도 할 수 있게
+  if (url.pathname.includes('/games/')) {
+    e.respondWith(fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; })
+      .catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   // 아이콘 같은 그림은 저장해 둔 것을 먼저 보여 주고, 뒤에서 새로 받아 둔다

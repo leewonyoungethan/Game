@@ -304,7 +304,8 @@
     const SORTS = ['popular', 'new', 'name'];
     const norm = s => (s || '').toLowerCase().replace(/\s+/g, '');
     const plain = t => t.replace(/^\P{L}+/u, '').trim();      // 제목 앞 이모지 제거
-    const href = g => g.url || ('games/' + encodeURIComponent(g.id) + '/');
+    // 저장소가 적힌 게임은 배포 때 games/<dir>/ 로 가져오므로 앱 안에서 열고, 나머지는 원래 주소로
+    const href = g => g.repo ? ('games/' + (g.dir || g.id) + '/' + (g.entry || '')) : (g.url || ('games/' + encodeURIComponent(g.id) + '/'));
     const fmt = n => n.toLocaleString('ko-KR');
     const PLAY_SVG = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>';
 
