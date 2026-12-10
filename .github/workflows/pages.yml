@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 각 게임 저장소를 고친 내용이 게임 센터에도 따라오도록 6시간마다 다시 배포
+  schedule:
+    - cron: '23 */6 * * *'
 
 permissions:
   contents: read
