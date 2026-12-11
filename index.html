@@ -77,12 +77,6 @@
     .sheet ol { margin: 10px 0 16px; padding-left: 20px; color: var(--muted); line-height: 1.9; font-size: 15px; }
     .sheet ol b { color: var(--text); }
     .sheet .close { width: 100%; height: 46px; border-radius: 14px; border: 0; background: var(--grad); color: #fff; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
-    .fav { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface);
-      display: grid; place-items: center; font-size: 17px; line-height: 1; cursor: pointer; color: var(--faint); transition: transform .15s, background .2s; z-index: 2; }
-    .fav:hover { transform: scale(1.12); }
-    .fav.on { background: rgba(255, 196, 61, .16); border-color: rgba(255, 196, 61, .5); color: #ffc43d; }
-    .fav:active { transform: scale(.9); }
-    .card .meta { padding-right: 40px; }
     .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
 
     /* ---------- hero ---------- */
@@ -304,7 +298,6 @@
     let games = [], genre = '전체', sort = 'popular';
     // 클릭 수: counterapi.dev 에 게임별로 저장 (모두가 같이 보는 숫자)
     // counterapi.dev v1 was shut down (410). Abacus is a free counter that needs no account.
-    const FAV = '⭐ 즐겨찾기';
     const COUNTER = 'https://abacus.jasoncameron.dev', NS = 'leewonyoungethan-appdevclub';
     const plays = new Map();
     let playsLoaded = false, playsFailed = false;
@@ -358,12 +351,9 @@
       if (plays.has(g.id)) { const s = document.createElement('span'); s.className = 'plays'; s.textContent = `⏱ ${fmtMin(plays.get(g.id))}`; meta.append(s); }
       body.append(d, meta);
       const play = document.createElement('span'); play.className = 'play'; play.innerHTML = PLAY_SVG;
-      const fav = document.createElement('button'); fav.type = 'button'; fav.className = 'fav' + (isFav(g.id) ? ' on' : '');
-      fav.textContent = isFav(g.id) ? '★' : '☆'; fav.setAttribute('aria-pressed', isFav(g.id)); fav.setAttribute('aria-label', plain(g.title) + ' 즐겨찾기');
-      fav.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggleFav(g.id); });
-      a.append(img, body, play, fav);
+      a.append(img, body, play);
       a.addEventListener('pointermove', e => { const r = a.getBoundingClientRect(); a.style.setProperty('--mx', (e.clientX - r.left) + 'px'); a.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
-      a.addEventListener('click', e => { if (!e.target.closest('.fav')) countPlay(g.id); });
+      a.addEventListener('click', () => countPlay(g.id));
       return a;
     }
     function sorted(arr) {
@@ -379,17 +369,7 @@
     const KEY = id => encodeURIComponent(id) + '-min';
     const MAX_MIN = 120;                       // 2시간 넘게 안 돌아오면 창을 닫은 것으로 보고 세지 않음
     const fmtMin = m => { m = Math.round(m || 0); if (m < 60) return `${m}분`; const h = Math.floor(m / 60), r = m % 60; return r ? `${fmt(h)}시간 ${r}분` : `${fmt(h)}시간`; };
-    // ---------- 즐겨찾기 (이 기기에만 저장) ----------
-    try { localStorage.removeItem('my:recent'); localStorage.removeItem('my:time'); } catch (e) {}
-    const MY = { get(k, d) { try { const v = JSON.parse(localStorage.getItem('my:' + k)); return v == null ? d : v; } catch (e) { return d; } },
-                 set(k, v) { try { localStorage.setItem('my:' + k, JSON.stringify(v)); } catch (e) {} } };
-    const isFav = id => MY.get('favs', []).includes(id);
-    function toggleFav(id) {
-      const f = MY.get('favs', []), i = f.indexOf(id);
-      i >= 0 ? f.splice(i, 1) : f.unshift(id); MY.set('favs', f);
-      if (genre === FAV && !f.length) genre = '전체';
-      renderChips(); render();
-    }
+    try { ['my:recent', 'my:time', 'my:favs'].forEach(k => localStorage.removeItem(k)); } catch (e) {}  // 예전 개인 기록 정리
     function countPlay(id) {
       settle();                                 // 혹시 안 끝난 기록이 있으면 먼저 정리
       try { localStorage.setItem('playing', JSON.stringify({ id, t: Date.now() })); } catch (e) {}
@@ -477,9 +457,7 @@
     function renderChips() {
       const counts = new Map([['전체', games.length]]);
       for (const g of games) for (const x of g.genres || []) counts.set(x, (counts.get(x) || 0) + 1);
-      const favN = MY.get('favs', []).filter(id => games.some(g => g.id === id)).length;
-      if (favN) counts.set(FAV, favN);
-      const order = ['전체', ...(favN ? [FAV] : []), ...[...counts.keys()].filter(k => k !== '전체' && k !== FAV).sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b, 'ko'))];
+      const order = ['전체', ...[...counts.keys()].filter(k => k !== '전체').sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b, 'ko'))];
       chipsEl.textContent = '';
       for (const k of order) {
         const b = document.createElement('button');
@@ -495,7 +473,7 @@
       const raw = qEl.value.trim(), q = norm(raw);
       clearEl.hidden = !raw; $('kbd').hidden = !!raw;
       const shown = games.filter(g =>
-        (genre === '전체' || (genre === FAV ? isFav(g.id) : (g.genres || []).includes(genre))) &&
+        (genre === '전체' || (g.genres || []).includes(genre)) &&
         (!q || norm([g.title, g.description, g.author, ...(g.genres || [])].join(' ')).includes(q)));
       list.textContent = '';
       if (!shown.length) {
